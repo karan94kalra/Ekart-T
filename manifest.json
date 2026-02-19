@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Ekart Tracking Assistant",
+  "version": "1.0.0",
+  "description": "Automated Ekart Logistics Shipment Tracker with Excel Export",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.ekartlogistics.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [{
+    "matches": ["https://www.ekartlogistics.com/*"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }]
+}
